@@ -217,7 +217,7 @@ def get_institution_name(qfx: OfxParser):
 
 
 def reorder_fields(spreadsheet_line: dict) -> dict:
-    logger.info("Reordering fields")
+    logger.debug("Reordering fields")
     field_order = Config().get_field_order()
 
     ordered_line = {key: spreadsheet_line[key] for key in field_order}
