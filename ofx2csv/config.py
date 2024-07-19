@@ -70,7 +70,10 @@ class Config(metaclass=SingletonMeta):
     def match_payee(self, in_payee: str) -> str:
         for payee in self.get_payees():
             for pattern in payee["patterns"]:
-                if re.match(pattern, in_payee):
+                if re.search(pattern, in_payee):
+                    logger.info(
+                        "Matched payee: {} to {}".format(in_payee, payee["name"])
+                    )
                     return payee["name"]
         return in_payee
 
