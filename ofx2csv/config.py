@@ -74,6 +74,10 @@ class Config(metaclass=SingletonMeta):
                     logger.info(
                         "Matched payee: {} to {}".format(in_payee, payee["name"])
                     )
+                    if "match_rule" in payee and payee["match_rule"] is True:
+                        logger.debug("Using match rule")
+                        if match := re.search(pattern, in_payee):
+                            return match.group(1).strip()
                     return payee["name"]
         return in_payee
 
